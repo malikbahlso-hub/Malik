@@ -25,21 +25,16 @@ interface OffSearchResponse {
   products?: OffProduct[]
 }
 
-const SEARCH_URL = 'https://world.openfoodfacts.org/cgi/search.pl'
+// Läuft über eine eigene Vercel-Funktion (api/food-search.ts), die die Anfrage
+// serverseitig an Open Food Facts weiterreicht — vermeidet CORS-/Browser-
+// Einschränkungen bei direkten Client-Anfragen an world.openfoodfacts.org.
+const SEARCH_URL = '/api/food-search'
 
 export async function searchFoods(query: string, signal?: AbortSignal): Promise<FoodSearchResult[]> {
   const trimmed = query.trim()
   if (trimmed.length < 2) return []
 
-  const params = new URLSearchParams({
-    search_terms: trimmed,
-    search_simple: '1',
-    action: 'process',
-    json: '1',
-    page_size: '20',
-    lc: 'de',
-    fields: 'code,product_name,product_name_de,brands,nutriments',
-  })
+  const params = new URLSearchParams({ q: trimmed })
 
   const response = await fetch(`${SEARCH_URL}?${params.toString()}`, { signal })
   if (!response.ok) {

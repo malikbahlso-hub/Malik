@@ -115,4 +115,39 @@ export const seedPlans: TrainingPlan[] = [
       },
     ],
   },
+  {
+    id: 'seed-minimal',
+    name: 'Minimal-Programm (wenig Zeit & Motivation)',
+    description:
+      'Nur 15-20 Minuten, 2x pro Woche, keine Geräte nötig. Die Latte liegt bewusst niedrig – Hauptsache, du bleibst dran.',
+    custom: false,
+    days: [
+      {
+        id: 'seed-min-tag1',
+        name: 'Tag 1 - Express (15 Min)',
+        exercises: [
+          { id: 'min1-1', name: 'Kniebeugen', sets: 2, reps: '15', notes: 'Locker starten, keine Eile.' },
+          { id: 'min1-2', name: 'Liegestütze (ggf. auf den Knien)', sets: 2, reps: '10', notes: '' },
+          { id: 'min1-3', name: 'Plank', sets: 2, reps: '20 Sek.', notes: 'Auch 10 Sek. sind ein Erfolg.' },
+        ],
+      },
+      {
+        id: 'seed-min-tag2',
+        name: 'Tag 2 - Express (15 Min)',
+        exercises: [
+          { id: 'min2-1', name: 'Ausfallschritte', sets: 2, reps: '10 pro Seite', notes: '' },
+          { id: 'min2-2', name: 'Glute Bridges', sets: 2, reps: '15', notes: '' },
+          { id: 'min2-3', name: 'Crunches', sets: 2, reps: '15', notes: '' },
+        ],
+      },
+      {
+        id: 'seed-min-bonus',
+        name: 'Bonus - nur wenn du Lust hast',
+        exercises: [
+          { id: 'min3-1', name: 'Spaziergang', sets: 1, reps: '10-15 Min.', notes: 'Zählt auch als Bewegung.' },
+          { id: 'min3-2', name: 'Dehnen', sets: 1, reps: '5 Min.', notes: 'Ganz entspannt, kein Muss.' },
+        ],
+      },
+    ],
+  },
 ]

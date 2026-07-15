@@ -21,12 +21,19 @@ export interface UserProfile {
   proteinTargetG: number | null
   carbsTargetG: number | null
   fatTargetG: number | null
+  waterTargetMl: number
 }
 
 export interface WeightEntry {
   id: string
   date: string
   weightKg: number
+}
+
+export interface WaterEntry {
+  id: string
+  date: string
+  amountMl: number
 }
 
 export interface FoodItem {
