@@ -5,6 +5,7 @@ const NAV_ITEMS = [
   { to: '/kalorien', label: 'Kalorien', icon: '🍽️' },
   { to: '/rezepte', label: 'Rezepte', icon: '📖' },
   { to: '/training', label: 'Training', icon: '💪' },
+  { to: '/uebungen', label: 'Übungen', icon: '🏋️' },
   { to: '/plaene', label: 'Trainingspläne', icon: '📋' },
   { to: '/fortschritt', label: 'Fortschritt', icon: '📈' },
   { to: '/profil', label: 'Profil', icon: '⚙️' },

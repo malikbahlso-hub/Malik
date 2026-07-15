@@ -214,6 +214,24 @@ export default function Profile() {
         )}
       </Card>
 
+      <Card>
+        <h2 className="mb-1 font-semibold">Wasserziel</h2>
+        <p className="mb-3 text-sm text-slate-500 dark:text-slate-400">
+          Tagesziel für den Wasser-Tracker auf dem Dashboard.
+        </p>
+        <label className="flex flex-col text-xs text-slate-500 dark:text-slate-400">
+          Wasser (ml)
+          <input
+            type="number"
+            min={500}
+            step={100}
+            value={form.waterTargetMl}
+            onChange={(e) => setForm((f) => ({ ...f, waterTargetMl: Number(e.target.value) }))}
+            className="mt-1 w-40 rounded-lg border border-slate-300 px-2 py-1.5 text-sm dark:border-slate-700 dark:bg-slate-950"
+          />
+        </label>
+      </Card>
+
       <button
         type="button"
         onClick={save}

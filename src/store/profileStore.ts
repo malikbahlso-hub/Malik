@@ -16,6 +16,7 @@ const defaultProfile: UserProfile = {
   proteinTargetG: null,
   carbsTargetG: null,
   fatTargetG: null,
+  waterTargetMl: 2500,
 }
 
 interface ProfileState {

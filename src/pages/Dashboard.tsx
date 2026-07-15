@@ -3,22 +3,30 @@ import { Link } from 'react-router-dom'
 import { useProfileStore } from '../store/profileStore'
 import { useFoodLogStore } from '../store/foodLogStore'
 import { useWorkoutStore } from '../store/workoutStore'
+import { useWaterStore } from '../store/waterStore'
 import { resolveCalorieTarget, resolveMacroTargets } from '../lib/goals'
 import { todayISO } from '../lib/date'
 import Card from '../components/Card'
 import ProgressBar from '../components/ProgressBar'
 import { MEAL_LABELS } from '../types'
 
+const WATER_QUICK_ADD = [250, 500, 750]
+
 export default function Dashboard() {
   const profile = useProfileStore((s) => s.profile)
   const today = todayISO()
   const allEntries = useFoodLogStore((s) => s.entries)
   const allWorkouts = useWorkoutStore((s) => s.workouts)
+  const allWater = useWaterStore((s) => s.entries)
+  const addWater = useWaterStore((s) => s.addWater)
+  const removeLastWaterForDate = useWaterStore((s) => s.removeLastForDate)
   const foodEntries = useMemo(() => allEntries.filter((e) => e.date === today), [allEntries, today])
   const workouts = useMemo(() => allWorkouts.filter((w) => w.date === today), [allWorkouts, today])
+  const waterToday = useMemo(() => allWater.filter((w) => w.date === today), [allWater, today])
 
   const calorieTarget = resolveCalorieTarget(profile)
   const macroTargets = resolveMacroTargets(profile)
+  const waterTarget = profile.waterTargetMl ?? 2500
 
   const consumed = foodEntries.reduce((sum, e) => sum + e.kcal, 0)
   const protein = foodEntries.reduce((sum, e) => sum + e.protein, 0)
@@ -26,6 +34,7 @@ export default function Dashboard() {
   const fat = foodEntries.reduce((sum, e) => sum + e.fat, 0)
   const burned = workouts.reduce((sum, w) => sum + w.kcalBurned, 0)
   const remaining = calorieTarget - consumed + burned
+  const waterConsumed = waterToday.reduce((sum, w) => sum + w.amountMl, 0)
 
   return (
     <div className="flex flex-col gap-6">
@@ -42,7 +51,7 @@ export default function Dashboard() {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
         <Card className="md:col-span-1">
           <p className="text-sm text-slate-500 dark:text-slate-400">Kalorien übrig</p>
           <p className="mt-1 text-3xl font-bold text-emerald-600 dark:text-emerald-400">
@@ -83,6 +92,41 @@ export default function Dashboard() {
             <MacroRow label="Protein" value={protein} target={macroTargets.proteinG} color="bg-sky-500" />
             <MacroRow label="Kohlenhydrate" value={carbs} target={macroTargets.carbsG} color="bg-amber-500" />
             <MacroRow label="Fett" value={fat} target={macroTargets.fatG} color="bg-rose-500" />
+          </div>
+        </Card>
+
+        <Card className="md:col-span-1">
+          <p className="text-sm text-slate-500 dark:text-slate-400">Wasser heute</p>
+          <p className="mt-1 text-3xl font-bold text-sky-600 dark:text-sky-400">
+            {(waterConsumed / 1000).toLocaleString('de-DE', { maximumFractionDigits: 2 })}
+            <span className="ml-1 text-base font-normal text-slate-400">
+              / {(waterTarget / 1000).toLocaleString('de-DE', { maximumFractionDigits: 1 })} l
+            </span>
+          </p>
+          <div className="mt-3">
+            <ProgressBar value={waterConsumed} max={waterTarget} colorClass="bg-sky-500" />
+          </div>
+          <div className="mt-3 flex flex-wrap items-center gap-1.5">
+            {WATER_QUICK_ADD.map((ml) => (
+              <button
+                key={ml}
+                type="button"
+                onClick={() => addWater(ml)}
+                className="rounded-full bg-sky-100 px-2.5 py-1 text-xs font-medium text-sky-700 hover:bg-sky-200 dark:bg-sky-950 dark:text-sky-300 dark:hover:bg-sky-900"
+              >
+                +{ml} ml
+              </button>
+            ))}
+            {waterToday.length > 0 && (
+              <button
+                type="button"
+                onClick={() => removeLastWaterForDate(today)}
+                className="rounded-full px-2.5 py-1 text-xs text-slate-400 hover:text-rose-500"
+                aria-label="Letzten Eintrag rückgängig machen"
+              >
+                ↺
+              </button>
+            )}
           </div>
         </Card>
       </div>

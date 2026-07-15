@@ -57,9 +57,14 @@ export default function PlanDetail() {
               <tbody>
                 {day.exercises.map((ex) => (
                   <tr key={ex.id} className="border-t border-slate-100 dark:border-slate-800">
-                    <td className="py-1.5">{ex.name}</td>
-                    <td className="py-1.5">{ex.sets}</td>
-                    <td className="py-1.5">{ex.reps}</td>
+                    <td className="py-1.5">
+                      {ex.name}
+                      {ex.notes && (
+                        <span className="block text-xs text-slate-400">{ex.notes}</span>
+                      )}
+                    </td>
+                    <td className="py-1.5 align-top">{ex.sets}</td>
+                    <td className="py-1.5 align-top">{ex.reps}</td>
                   </tr>
                 ))}
               </tbody>
