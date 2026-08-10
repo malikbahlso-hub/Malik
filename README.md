@@ -130,6 +130,37 @@ App läuft unter `http://localhost:3000`.
 - **Seed-Skript** (`prisma/seed.ts`) ist nur für Tenant/User idempotent
   (`upsert`); erneutes Ausführen legt zusätzliche Demo-Firmen/-Leads an.
 
+## Kostenlos deployen (Vercel + Neon)
+
+Für Test-/Übungszwecke reicht eine komplett kostenlose Kombination aus Vercel
+(Hosting) und Neon (Postgres). Beides erfordert ein eigenes, kostenloses Konto
+(keine Kreditkarte nötig) – das kann niemand anders für dich einrichten, da es
+an deine E-Mail-/GitHub-Anmeldung gebunden ist. Ablauf:
+
+1. **Datenbank**: Auf [neon.tech](https://neon.tech) kostenlos registrieren,
+   neues Projekt anlegen, die **pooled connection string** kopieren (wichtig
+   für serverlose Funktionen).
+2. **Vercel**: Auf [vercel.com](https://vercel.com) mit GitHub einloggen,
+   "Add New Project" → Repository `malikbahlso-hub/Malik` auswählen,
+   Branch `claude/upbeat-lovelace-vsfz63` (oder `main`, falls gemerged).
+3. **Umgebungsvariablen** in Vercel unter Project Settings → Environment
+   Variables eintragen (Werte wie in `.env.example`, aber echte Secrets
+   generieren, z. B. `openssl rand -hex 32`):
+   - `DATABASE_URL` → die Neon-Connection-String
+   - `TOKEN_ENCRYPTION_KEY`
+   - `CRON_SECRET`
+4. **Deploy** klicken. Vercel baut automatisch (`next build`).
+5. Einmalig Migration + Seed gegen die Neon-DB ausführen (lokal, mit der
+   Neon-`DATABASE_URL` in `.env`): `npx prisma migrate deploy && npx prisma db seed`.
+6. Der in `vercel.json` hinterlegte Cron-Job ruft täglich automatisch
+   `/api/automations/run` auf (Vercel sendet dabei automatisch
+   `Authorization: Bearer $CRON_SECRET`, wenn die Env-Variable so heißt).
+
+Hinweis: Der kostenlose Vercel-"Hobby"-Plan ist laut Nutzungsbedingungen nicht
+für kommerzielle Nutzung vorgesehen – für Testen/Üben ist er aber genau richtig.
+Sobald daraus ein echter Geschäftsbetrieb wird, auf einen kostenpflichtigen
+Plan wechseln.
+
 ## Nützliche Befehle
 
 ```bash
