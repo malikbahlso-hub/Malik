@@ -5,7 +5,9 @@
     "baseUrl": ".",
     "paths": {
       "@/*": ["src/*"]
-    }
+    },
+    "moduleResolution": "bundler",
+    "customConditions": ["react-native"]
   },
   "include": ["**/*.ts", "**/*.tsx"]
 }

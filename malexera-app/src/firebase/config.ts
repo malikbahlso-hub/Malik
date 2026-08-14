@@ -1,5 +1,8 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { type FirebaseApp, getApps, initializeApp } from "firebase/app";
+// @ts-expect-error - firebase's published types for "firebase/auth" don't declare the
+// React Native subpath export, even though it exists at runtime (resolved via Metro's
+// "react-native" package-export condition). See firebase/firebase-js-sdk#2732.
 import { type Auth, getAuth, getReactNativePersistence, initializeAuth } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
 
