@@ -22,3 +22,9 @@ npm run dev
 - Open Food Facts API (Lebensmittelsuche)
 
 Alle Daten werden lokal im Browser (localStorage) gespeichert, es gibt keinen Account/Server.
+
+## Malexera Mobile App
+
+Im Ordner [`malexera-app/`](./malexera-app) liegt eine separate React-Native/Expo-App für
+[malexera.de](https://www.malexera.de) (Buchungstool & Kundenportal). Siehe
+[`malexera-app/README.md`](./malexera-app/README.md) für Setup und Details.

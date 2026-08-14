@@ -1,0 +1,23 @@
+{
+  "expo": {
+    "name": "Malexera",
+    "slug": "malexera-app",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "de.malexera.app"
+    },
+    "android": {
+      "package": "de.malexera.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#0F172A"
+      }
+    },
+    "web": {
+      "bundler": "metro"
+    }
+  }
+}
